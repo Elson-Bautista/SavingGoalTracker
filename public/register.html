@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — Saving Goal Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div class="auth-page">
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="auth-brand-logo">💰</div>
+        <h1>Start Saving Today</h1>
+        <p>Join thousands of users who are achieving their financial goals with our powerful tracker.</p>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">✨</div>Free to use, always</div>
+        <div class="auth-feature"><div class="auth-feature-icon">📱</div>Works on all devices</div>
+        <div class="auth-feature"><div class="auth-feature-icon">⚡</div>Real-time progress updates</div>
+        <div class="auth-feature"><div class="auth-feature-icon">🏆</div>Goal completion rewards</div>
+      </div>
+    </div>
+
+    <div class="auth-right">
+      <div class="auth-right-inner">
+        <div class="auth-top-bar">
+          <span class="logo-text">💰 SGT</span>
+          <div class="auth-theme-wrap">
+            <span id="theme-label">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+          </div>
+        </div>
+
+        <form class="auth-form active" id="register-form" novalidate>
+          <div class="auth-heading">
+            <h2>Create account 🚀</h2>
+            <p>Start your savings journey today</p>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-input" id="reg-name" placeholder="John Doe" autocomplete="name" />
+            <span class="form-error" id="reg-name-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-input" id="reg-email" placeholder="you@example.com" autocomplete="email" />
+            <span class="form-error" id="reg-email-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="password-wrap">
+              <input type="password" class="form-input" id="reg-password" placeholder="Min. 6 characters" autocomplete="new-password" />
+              <button type="button" class="password-toggle" onclick="togglePwd('reg-password', this)">👁</button>
+            </div>
+            <span class="form-error" id="reg-pass-err"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <div class="password-wrap">
+              <input type="password" class="form-input" id="reg-confirm" placeholder="Repeat password" autocomplete="new-password" />
+              <button type="button" class="password-toggle" onclick="togglePwd('reg-confirm', this)">👁</button>
+            </div>
+            <span class="form-error" id="reg-confirm-err"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full" id="reg-btn">Create Account</button>
+
+          <div class="auth-switch">
+            Already have an account? <a onclick="location.href='login.html'">Sign in</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const password = document.getElementById('reg-password').value;
+      const confirm = document.getElementById('reg-confirm').value;
+      let valid = true;
+
+      clearErrors(['reg-name-err', 'reg-email-err', 'reg-pass-err', 'reg-confirm-err']);
+
+      if (!name || name.length < 2) { showError('reg-name-err', 'Name must be at least 2 characters'); valid = false; }
+      if (!email || !/\S+@\S+\.\S+/.test(email)) { showError('reg-email-err', 'Please enter a valid email'); valid = false; }
+      if (!password || password.length < 6) { showError('reg-pass-err', 'Password must be at least 6 characters'); valid = false; }
+      if (password !== confirm) { showError('reg-confirm-err', 'Passwords do not match'); valid = false; }
+      if (!valid) return;
+
+      const btn = document.getElementById('reg-btn');
+      btn.disabled = true; btn.textContent = 'Creating account…';
+
+      try {
+        const res = await fetch('/api/auth/signup', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message);
+        localStorage.setItem('sgt_token', data.token);
+        localStorage.setItem('sgt_user', JSON.stringify(data.user));
+        showToast('Account created! Welcome, ' + data.user.name + '! 🎉', 'success');
+        setTimeout(() => location.href = 'dashboard.html', 800);
+      } catch (err) {
+        showToast(err.message, 'error');
+        btn.disabled = false; btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

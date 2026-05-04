@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Saving Goal Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div id="toast-container"></div>
+
+  <div class="auth-page">
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <div class="auth-brand">
+        <div class="auth-brand-logo">💰</div>
+        <h1>Saving Goal Tracker</h1>
+        <p>Your personal finance companion. Set goals, track progress, and celebrate every milestone.</p>
+      </div>
+      <div class="auth-features">
+        <div class="auth-feature"><div class="auth-feature-icon">🎯</div>Set & track saving goals</div>
+        <div class="auth-feature"><div class="auth-feature-icon">📊</div>Visual progress tracking</div>
+        <div class="auth-feature"><div class="auth-feature-icon">🔒</div>Secure & private</div>
+        <div class="auth-feature"><div class="auth-feature-icon">🎉</div>Celebrate completions</div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-right-inner">
+        <div class="auth-top-bar">
+          <span class="logo-text">💰 SGT</span>
+          <div class="auth-theme-wrap">
+            <span id="theme-label">🌙</span>
+            <button class="theme-toggle" id="theme-toggle" title="Toggle theme"></button>
+          </div>
+        </div>
+
+        <div class="auth-form-wrap">
+          <!-- LOGIN FORM -->
+          <form class="auth-form active" id="login-form" novalidate>
+            <div class="auth-heading">
+              <h2>Welcome back 👋</h2>
+              <p>Sign in to your account to continue</p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-input" id="login-email" placeholder="you@example.com" autocomplete="email" />
+              <span class="form-error" id="login-email-err"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="password-wrap">
+                <input type="password" class="form-input" id="login-password" placeholder="••••••••" autocomplete="current-password" />
+                <button type="button" class="password-toggle" onclick="togglePwd('login-password', this)">👁</button>
+              </div>
+              <span class="form-error" id="login-pass-err"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="login-btn">Sign In</button>
+
+            <div class="auth-switch">
+              Don't have an account? <a onclick="location.href='register.html'">Create one</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/theme.js"></script>
+  <script src="js/toast.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const password = document.getElementById('login-password').value;
+      let valid = true;
+
+      clearErrors(['login-email-err', 'login-pass-err']);
+
+      if (!email || !/\S+@\S+\.\S+/.test(email)) {
+        showError('login-email-err', 'Please enter a valid email'); valid = false;
+      }
+      if (!password) {
+        showError('login-pass-err', 'Password is required'); valid = false;
+      }
+      if (!valid) return;
+
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.textContent = 'Signing in…';
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message);
+        localStorage.setItem('sgt_token', data.token);
+        localStorage.setItem('sgt_user', JSON.stringify(data.user));
+        showToast('Welcome back, ' + data.user.name + '! 🎉', 'success');
+        setTimeout(() => location.href = 'dashboard.html', 800);
+      } catch (err) {
+        showToast(err.message, 'error');
+        btn.disabled = false; btn.textContent = 'Sign In';
+      }
+    });
+  </script>
+</body>
+</html>

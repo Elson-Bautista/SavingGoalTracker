@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saving Goal Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 32px; background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4c1d95 100%); color: #fff; }
+    .hero-logo { font-size: 72px; margin-bottom: 24px; }
+    .hero h1 { font-size: 48px; font-weight: 800; margin-bottom: 16px; }
+    .hero p { font-size: 18px; opacity: 0.8; max-width: 480px; line-height: 1.7; margin-bottom: 40px; }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .hero-btn { padding: 14px 36px; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; transition: all 0.3s; }
+    .hero-btn-primary { background: #fff; color: #1e1b4b; }
+    .hero-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,255,255,0.3); }
+    .hero-btn-outline { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5); }
+    .hero-btn-outline:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hero-logo">💰</div>
+    <h1>Saving Goal Tracker</h1>
+    <p>Track your savings goals, monitor progress, and achieve financial freedom — all in one beautiful dashboard.</p>
+    <div class="hero-btns">
+      <button class="hero-btn hero-btn-primary" onclick="location.href='login.html'">Get Started</button>
+      <button class="hero-btn hero-btn-outline" onclick="location.href='register.html'">Create Account</button>
+    </div>
+  </div>
+  <div id="toast-container"></div>
+  <script>
+    const token = localStorage.getItem('sgt_token');
+    if (token) location.href = 'dashboard.html';
+  </script>
+</body>
+</html>

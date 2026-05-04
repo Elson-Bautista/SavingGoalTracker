@@ -1,0 +1,11 @@
+
+> saving-goal-tracker@1.0.0 start
+> concurrently "json-server --watch db.json --port 3001 --quiet" "node server.js"
+
+(node:13920) [DEP0060] DeprecationWarning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[1] ✅ Server running at http://localhost:3000
+[1] node server.js exited with code 1
+[0] json-server --watch db.json --port 3001 --quiet exited with code 1
+
+c:\Users\Administrator\Desktop\Saving_Goal_Tracker>

@@ -1,0 +1,125 @@
+{
+  "users": [
+    {
+      "name": "jed",
+      "email": "jed@gmail.com",
+      "password": "$2a$10$fmM36.UuDzCztumT1QMeOetWe01bYfNFqQQJzwQRwfitddGMTGg0u",
+      "createdAt": "2026-05-02T04:35:06.709Z",
+      "id": 1
+    }
+  ],
+  "savingGoals": [
+    {
+      "userId": 1,
+      "title": "Emergency Fund",
+      "description": "for travel or hospital expenses",
+      "targetAmount": 10000,
+      "savedAmount": 1100,
+      "deadline": "2026-06-02",
+      "status": "active",
+      "createdAt": "2026-05-02T04:35:58.354Z",
+      "id": 1
+    },
+    {
+      "userId": 1,
+      "title": "pang dula",
+      "description": "pang dula nako ug stress na kayka kay sir carlo",
+      "targetAmount": 5000,
+      "savedAmount": 260,
+      "deadline": "2026-12-11",
+      "status": "active",
+      "createdAt": "2026-05-04T05:20:11.963Z",
+      "id": 2
+    }
+  ],
+  "transactions": [
+    {
+      "goalId": "1",
+      "userId": 1,
+      "amount": 200,
+      "note": "for medical",
+      "createdAt": "2026-05-02T04:36:12.794Z",
+      "id": 1
+    },
+    {
+      "goalId": "1",
+      "userId": 1,
+      "amount": 300,
+      "note": "",
+      "createdAt": "2026-05-02T04:36:49.754Z",
+      "id": 2
+    },
+    {
+      "goalId": "1",
+      "userId": 1,
+      "amount": 200,
+      "note": "",
+      "createdAt": "2026-05-02T04:37:55.985Z",
+      "id": 3
+    },
+    {
+      "goalId": "1",
+      "userId": 1,
+      "amount": 300,
+      "note": "",
+      "createdAt": "2026-05-02T04:38:23.003Z",
+      "id": 4
+    },
+    {
+      "goalId": "1",
+      "userId": 1,
+      "amount": 50,
+      "note": "50 ra kay payat way sapi",
+      "createdAt": "2026-05-04T05:20:23.717Z",
+      "id": 5
+    },
+    {
+      "goalId": "2",
+      "userId": 1,
+      "amount": 50,
+      "note": "",
+      "createdAt": "2026-05-04T05:21:53.529Z",
+      "id": 6
+    },
+    {
+      "goalId": "2",
+      "userId": 1,
+      "amount": 50,
+      "note": "way sapi",
+      "createdAt": "2026-05-04T05:22:01.385Z",
+      "id": 7
+    },
+    {
+      "goalId": "2",
+      "userId": "1",
+      "amount": 50,
+      "note": "pagkaon",
+      "createdAt": "2026-05-04T05:24:42.099Z",
+      "id": 8
+    },
+    {
+      "goalId": 2,
+      "userId": 1,
+      "amount": 20,
+      "note": "kain",
+      "createdAt": "2026-05-04T05:25:47.786Z",
+      "id": 9
+    },
+    {
+      "goalId": 2,
+      "userId": 1,
+      "amount": 20,
+      "note": "kaon",
+      "createdAt": "2026-05-04T05:26:00.563Z",
+      "id": 10
+    },
+    {
+      "goalId": 2,
+      "userId": 1,
+      "amount": 20,
+      "note": "jed",
+      "createdAt": "2026-05-04T05:27:03.266Z",
+      "id": 11
+    }
+  ]
+}
